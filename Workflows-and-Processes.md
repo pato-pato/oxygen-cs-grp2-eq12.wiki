@@ -69,5 +69,80 @@ Test Configuration: You can provide details about the specific configuration use
 
 Checklist: This section contains a list of checks to ensure that your code is of quality and adheres to project standards. You should tick off each item on the list once you have completed the corresponding checks. List items may include following project style guidelines, self-code review, adding explanatory comments, updating documentation, adding tests, etc. This checklist ensures that your contribution follows best practices and is well-documented.
 
+# Using Pre-Commit Git Hooks
 
+Git hooks are scripts that Git executes before or after certain events, such as committing or merging code. Pre-commit hooks, specifically, are executed before creating a commit. They allow you to perform checks and validations on your code before it is committed, helping to maintain code quality and preventing potential issues.
+
+To use pre-commit Git hooks, you need to follow these steps:
+
+## Step 1: Create or Modify the `pre-commit-config.yaml` file
+
+The `pre-commit-config.yaml` file is used to define the hooks you want to apply. It specifies the repositories, revisions, and hooks that will be executed before each commit. Here's the a `pre-commit-config.yaml` file used in this repository:
+
+```yaml
+repos:
+# Formatting
+-   repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+    -   id: check-merge-conflict
+    -   id: trailing-whitespace
+    -   id: end-of-file-fixer
+    -   id: check-yaml
+    -   id: debug-statements
+    -   id: name-tests-test
+    -   id: check-added-large-files
+
+-   repo: https://github.com/PyCQA/isort
+    rev: 5.12.0
+    hooks:
+    -   id: isort
+
+-   repo: https://github.com/psf/black
+    rev: 23.3.0
+    hooks:
+    -   id: black
+
+# Linting
+-   repo: https://github.com/pylint-dev/pylint
+    rev: v3.0.0a6
+    hooks:
+    -   id: pylint
+
+# Static Analysis
+-   repo: https://github.com/PyCQA/pydocstyle
+    rev: 6.3.0
+    hooks:
+    -   id: pydocstyle
+
+# Unit Tests
+-   repo: local
+    hooks:
+    -   id: unittest
+        name: unittest
+        entry: python -m unittest discover
+        language: python
+        'types': [python]
+        args: ["-p '*test*.py'"]
+        additional_dependencies: []
+        pass_filenames: false
+
+```
+
+## Step 2: Install the Pre-Commit Git Hook
+To install the pre-commit Git hook, you need to have the pre-commit package installed. You can install it using pip:
+
+`pip install pre-commit`
+
+Once installed, navigate to the root directory of your Git repository in your terminal.
+
+## Step 3: Set Up the Git Hook
+Run the following command to set up the pre-commit hook:
+
+`pre-commit install`
+
+## Step 4: Run Pre-Commit Hook
+Now, every time you attempt to make a commit, the pre-commit hook will be triggered automatically. It will execute the configured hooks defined in the pre-commit-config.yaml file.
+
+If any of the hooks fail or produce errors, the commit will be aborted, and the error messages will be displayed in the terminal. You will need to address the issues raised by the hooks before you can successfully commit your changes.
 
